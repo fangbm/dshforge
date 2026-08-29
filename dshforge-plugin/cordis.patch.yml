@@ -1,0 +1,7 @@
+# dshforge-workspace-panel — DSH bundle patch
+# Dual-face plugin: the node half (exports ".") serves /dshforge-panel/*
+# routes from the dsh host process; the browser half (exports "./client",
+# served by dsh at /plugins/<id>/client.js) renders the floating panel.
+- insert:
+    - id: dshforge-workspace-panel
+      name: dshforge-workspace-panel

@@ -1,0 +1,18 @@
+{
+  "name": "dshforge",
+  "version": "1.0.0",
+  "description": "Multi-tenant gateway for DeepSeek Harness (dsh): hub-managed accounts, one systemd-nspawn container machine per tenant, cookie-routed HTTP/WS proxy.",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "admin": "node cli/hub-admin.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "http-proxy": "^1.18.1"
+  },
+  "license": "MIT"
+}

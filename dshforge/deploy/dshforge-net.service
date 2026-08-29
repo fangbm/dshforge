@@ -1,0 +1,16 @@
+[Unit]
+Description=dshforge container networking (bridge/NAT/tenant isolation)
+After=network-pre.target
+Wants=network-pre.target
+Before=network.target network-online.target
+
+[Service]
+Type=oneshot
+# Idempotent reload: drop our tables if present, then create fresh.
+ExecStartPre=-/usr/sbin/nft delete table bridge dshforge_iso
+ExecStartPre=-/usr/sbin/nft delete table inet dshforge
+ExecStart=/usr/sbin/nft -f /etc/dshforge/nft-rules.conf
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

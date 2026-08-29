@@ -1,0 +1,16 @@
+{
+  "name": "dshforge-workspace-panel",
+  "description": "dshforge workspace panel: floating status card (home disk, memory, uptime, dsh restarts, seed state) plus a safe restart action, served by a host-side webServer route and injected via tapIndex",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js"
+  },
+  "files": ["lib", "cordis.patch.yml", "README.md"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "inject": [], "platform": "web" }
+  }
+}

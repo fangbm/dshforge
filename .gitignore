@@ -1,0 +1,13 @@
+# SSH keys
+dshhub_key
+dshhub_key.pub
+
+# temp/build
+.tmpwork/
+node_modules/
+*.log
+dsh-hub.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db

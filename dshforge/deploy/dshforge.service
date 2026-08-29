@@ -1,0 +1,24 @@
+[Unit]
+Description=dshforge — multi-tenant nspawn gateway for DeepSeek Harness
+After=network-online.target dshforge-net.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=HUB_PORT=3080
+# Virtualization backend: kvm (micro-VM per tenant) or nspawn (containers).
+Environment=DSHFORGE_BACKEND=kvm
+# Tenant micro-VM shape: 4 vCPU and 3.5 GiB RAM.
+Environment=DSHFORGE_VM_SMP=4
+Environment=DSHFORGE_VM_MEM=3584M
+Environment=DSHFORGE_MEMORY_MAX=4G
+# First boot copies/copies-up images and boots a kernel; give it room.
+Environment=SPAWN_TIMEOUT_MS=240000
+ExecStart=/usr/local/bin/node /opt/dshforge/src/server.mjs
+Restart=on-failure
+RestartSec=3
+
+User=root
+
+[Install]
+WantedBy=multi-user.target
