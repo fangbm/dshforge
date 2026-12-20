@@ -54,4 +54,6 @@ sudo node dshforge/cli/hub-admin.mjs add <tenant> <password>
 
 ## License
 
-MIT
+原创贡献使用 [MITNC-1.0](LICENSE)。
+
+dsh-hub 参考实现及其复用代码继续使用 [上游 MIT 许可证](dsh-hub-src/LICENSE)，内置第三方依赖适用各自的许可证。
